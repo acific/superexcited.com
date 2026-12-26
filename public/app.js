@@ -16,12 +16,14 @@
     if (item) {
       const i = P.indexOf(r), at = d => P[(i + d + P.length) % P.length];
       main.innerHTML = `<article class="item">
-        <div class="stage"><img src="${src(r)}" width="1000" height="1000" alt="${r.name} in ${r.color.toLowerCase()}" style="view-transition-name:hero"></div>
+        <div class="stage"><img src="${src(r)}" width="1000" height="1000" alt="${r.name} in ${r.color.toLowerCase()}" style="view-transition-name:hero">${r.back ? '<button type="button" class="turn">Back</button>' : ''}</div>
         <form class="info"><h2>${r.name}, ${r.color}</h2><p>${money(r.price)}</p>
           <fieldset class="sizes" aria-label="Size">${r.sizes.map((s, n) => `<label><input type="radio" name="size" value="${s}" aria-label="Size ${s}" ${n ? '' : 'checked'}><span>${s}</span></label>`).join('')}</fieldset>
           <button class="add">Add to bag</button></form>
         <a class="step prev" href="#${at(-1).id}" aria-label="Previous: ${at(-1).name}">←</a>
         <a class="step next" href="#${at(1).id}" aria-label="Next: ${at(1).name}">→</a></article>`;
+      const turn = $('.turn', main), img = $('.stage img', main);
+      if (turn) { new Image().src = `img/${r.id}-back.webp`; turn.onclick = () => { const b = turn.textContent === 'Back'; img.src = b ? `img/${r.id}-back.webp` : src(r); img.alt = `${r.name} in ${r.color.toLowerCase()}${b ? ', back' : ''}`; turn.textContent = b ? 'Front' : 'Back'; }; }
       $('form', main).onsubmit = e => { e.preventDefault(); add(r, new FormData(e.target).get('size')); };
     } else if (r === 'list') {
       main.innerHTML = `<ul class="list">${P.map(p => `<li><a href="#${p.id}" data-id="${p.id}">${p.name}<small>${money(p.price)}</small></a></li>`).join('')}</ul><img id="peek" alt="">`;

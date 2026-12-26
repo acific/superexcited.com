@@ -14,7 +14,7 @@ python3 -m http.server 4173 --directory public
 | `public/img/` | One transparent 1000×1000 image per product, named after its `id` |
 | `public/` | The site. Only this folder is published. |
 | `wrangler.jsonc` | Cloudflare settings |
-| `tools/` | Draws the concept product images: `node tools/render.mjs` (needs Chrome) |
+| `tools/` | The first, illustrated product images. No longer used: current images are Blender cloth renders made outside this repo. |
 
 To use a real product photo, cut out the background and save it over the matching file in `public/img/`.
 
