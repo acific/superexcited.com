@@ -1,8 +1,8 @@
 // The whole collection. Order here is order on the page. Image: img/<photo>.webp
 // Lines starting with // are off the site for now. Remove the // to bring one back.
 window.PRODUCTS = [
-  { id: 'tee-black', photo: 'tee-black',    name: 'T-Shirt', color: 'Black', status: 'Sold out' },
-  { id: 'tee-chalk', photo: 'tee-chalk',    name: 'T-Shirt', color: 'Chalk', status: 'Sold out' },
+  { id: 'tee-black', photo: 'tee-black-skinny', name: 'T-Shirt', color: 'Black', status: 'Sold out' },
+  { id: 'tee-chalk', photo: 'tee-chalk-skinny', name: 'T-Shirt', color: 'Chalk', status: 'Sold out' },
   // { id: 'sweater',   photo: 'sweater-side', name: 'Sweater', color: 'Ivory', status: 'Sold out' },
   // { id: 'sock',      photo: 'sock',         name: 'Socks',   color: 'Ivory', status: 'Sold out' },
 ];
