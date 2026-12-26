@@ -1,6 +1,6 @@
 # superexcited.com
 
-Super Excited. A lifestyle company. Plain HTML, CSS and JavaScript; no build step.
+Super Excited. A clothing house. Plain HTML, CSS and JavaScript; no build step.
 
 Run it locally, then open http://localhost:4173:
 
@@ -10,17 +10,17 @@ python3 -m http.server 4173 --directory public
 
 | File | What it is |
 |---|---|
-| `public/products.js` | Every product, price and size. **All placeholders until launch.** |
-| `public/img/` | One transparent 1000×1000 image per product, named after its `id` |
+| `public/products.js` | The collection: name, color and status |
+| `public/img/` | One 1024×1536 image per piece on white, named after its `id`. AI-generated concepts. Files not named in `products.js` are left over from the first version and unused. |
 | `public/` | The site. Only this folder is published. |
 | `wrangler.jsonc` | Cloudflare settings |
-| `tools/` | The first, illustrated product images. No longer used: current images are Blender cloth renders made outside this repo. |
+| `tools/` | The first, illustrated product images. No longer used. |
 
-To use a real product photo, cut out the background and save it over the matching file in `public/img/`.
+To use a real product photo, put it on a white background and save it over the matching file in `public/img/`.
 
 ## Not done yet
 
-- Checkout. The bag works, but the checkout button is off.
+- Selling. Every piece shows as sold out, and there is no bag or checkout.
 
 ## Publish a change
 
