@@ -1,0 +1,107 @@
+<!doctype html><meta charset="utf-8"><body><script>
+// Inflates flat garment outlines into soft 3D-looking renders. Run with tools/render.mjs.
+const S=1000,N=S*S;
+const cv=()=>{const c=document.createElement('canvas');c.width=c.height=S;return c.getContext('2d',{willReadFrequently:true})};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+function hash(x,y,s){let h=(x*374761393+y*668265263+s*1274126177)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296}
+function vn(x,y,s){const a=Math.floor(x),b=Math.floor(y);let u=x-a,v=y-b;u=u*u*(3-2*u);v=v*v*(3-2*v);
+ const p=hash(a,b,s),q=hash(a+1,b,s),r=hash(a,b+1,s),t=hash(a+1,b+1,s);return p+(q-p)*u+(r-p)*v+(p-q-r+t)*u*v}
+function blur(f,r){r=Math.round(r);if(r<1)return f;let a=f;for(let k=0;k<2;k++){const o=new Float32Array(N),w=2*r+1;
+ for(let y=0;y<S;y++){let s=0;const R=y*S;for(let x=-r;x<=r;x++)s+=x<0||x>=S?0:a[R+x];for(let x=0;x<S;x++){o[R+x]=s/w;s+=(x+r+1<S?a[R+x+r+1]:0)-(x-r>=0?a[R+x-r]:0)}}
+ const q=new Float32Array(N);for(let x=0;x<S;x++){let s=0;for(let y=-r;y<=r;y++)s+=y<0||y>=S?0:o[y*S+x];for(let y=0;y<S;y++){q[y*S+x]=s/w;s+=(y+r+1<S?o[(y+r+1)*S+x]:0)-(y-r>=0?o[(y-r)*S+x]:0)}}a=q}return a}
+function edt1(f,n,d,v,z){let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;for(let q=1;q<n;q++){let s;do{const r=v[k];s=(f[q]+q*q-f[r]-r*r)/(2*q-2*r)}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=1e20}
+ k=0;for(let q=0;q<n;q++){while(z[k+1]<q)k++;const r=v[k];d[q]=(q-r)*(q-r)+f[r]}}
+function edt(m){const g=new Float64Array(N);for(let i=0;i<N;i++)g[i]=m[i]>.5?1e9:0;const f=new Float64Array(S),d=new Float64Array(S),v=new Int32Array(S),z=new Float64Array(S+1);
+ for(let x=0;x<S;x++){for(let y=0;y<S;y++)f[y]=g[y*S+x];edt1(f,S,d,v,z);for(let y=0;y<S;y++)g[y*S+x]=d[y]}
+ for(let y=0;y<S;y++){for(let x=0;x<S;x++)f[x]=g[y*S+x];edt1(f,S,d,v,z);for(let x=0;x<S;x++)g[y*S+x]=d[x]}
+ const o=new Float32Array(N);for(let i=0;i<N;i++)o[i]=Math.sqrt(g[i]);return o}
+function mask(p,mirror,stroke){const c=cv();c.fillStyle=c.strokeStyle='#fff';c.lineWidth=stroke||0;c.lineCap='round';c.lineJoin='round';
+ const go=()=>{for(const s of [].concat(p)){const q=new Path2D(s);stroke?c.stroke(q):c.fill(q)}};go();if(mirror){c.translate(S,0);c.scale(-1,1);go()}
+ const d=c.getImageData(0,0,S,S).data,o=new Float32Array(N);for(let i=0;i<N;i++)o[i]=d[i*4+3]/255;return o}
+// Membrane inflation: solve the Poisson equation at 1/4 size, so broad panels round off without ridge lines.
+function membrane(m){const Q=S/4,g=new Float32Array(Q*Q),u=new Float32Array(Q*Q);for(let y=0;y<Q;y++)for(let x=0;x<Q;x++)g[y*Q+x]=m[(y*4+2)*S+x*4+2]>.5?1:0;
+ for(let k=0;k<420;k++)for(let c=0;c<2;c++)for(let y=1;y<Q-1;y++)for(let x=1+((y+c)&1);x<Q-1;x+=2){const i=y*Q+x;if(g[i])u[i]+=1.93*((u[i-1]+u[i+1]+u[i-Q]+u[i+Q]+1)/4-u[i])}
+ const o=new Float32Array(N);for(let y=0;y<S;y++)for(let x=0;x<S;x++){const X=Math.max(0,Math.min(Q-1.01,(x-2)/4)),Y=Math.max(0,Math.min(Q-1.01,(y-2)/4)),a=X|0,b=Y|0,p=X-a,q=Y-b,i=b*Q+a;
+  o[y*S+x]=4*Math.sqrt(2*Math.max(0,(u[i]*(1-p)+u[i+1]*p)*(1-q)+(u[i+Q]*(1-p)+u[i+Q+1]*p)*q))}return o}
+let seed=1;
+function render(parts){const rgb=new Float32Array(N*3),al=new Float32Array(N);
+ for(const p of parts){seed++;const m=mask(p.d,p.mirror,p.stroke),R=p.r||60,dist=edt(m);let h=new Float32Array(N);
+  for(let i=0;i<N;i++){const t=1-Math.min(dist[i]/R,1);h[i]=R*Math.sqrt(1-t*t)*(p.puff??.8)}
+  if(R>=60&&p.puff!==-.7){const u=membrane(m);for(let i=0;i<N;i++)h[i]=R*Math.tanh(u[i]/R)*(p.puff??.8)}
+  h=blur(h,p.soft??Math.min(R/7,7));
+  const fa=p.folds??0,fs=p.fs||130,an=p.fa||0,ca=Math.cos(an),sa=Math.sin(an);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const i=y*S+x;if(m[i]<.004)continue;
+   if(fa){let u=(x*ca+y*sa)/fs,v=(-x*sa+y*ca)/(fs*2.3);const w=vn(u*.8+9,v*1.5,seed)*1.8;const sa1=t=>Math.sqrt(t*t+.03),a=1-sa1(2*vn(u+w,v+w*.6,seed+50)-1),b=1-sa1(2*vn(u*2.2-w,v*2.2,seed+90)-1);
+     h[i]+=fa*(a*a*1.0+b*b*.32)*(t=>t*t*(3-2*t))(Math.min(1,dist[i]/80))}
+   if(p.ribs){const[a,per,amp]=p.ribs;h[i]+=amp*Math.sin((x*Math.cos(a)+y*Math.sin(a))*6.283/per)}
+   if(p.fuzz)h[i]+=p.fuzz*(vn(x/11,y/11,seed)+.4*vn(x/5,y/5,seed+7))}
+  for(const s of p.seams||[]){const sm=blur(mask(s,p.mirrorSeams,3),1);for(let i=0;i<N;i++)h[i]-=sm[i]*(p.sd||5)}
+  let art=null;if(p.art){const c=cv();p.art(c);art=c.getImageData(0,0,S,S).data}
+  const sh=p.noShadow?null:blur(m,14),C=hex(p.c),g=p.gloss||0,grain=p.grain??.05;
+  if(sh)for(let y=12;y<S;y++)for(let x=5;x<S;x++){const i=y*S+x;if(al[i]>0){const k=1-.5*sh[(y-12)*S+x-5];rgb[i*3]*=k;rgb[i*3+1]*=k;rgb[i*3+2]*=k}}
+  for(let y=1;y<S-1;y++)for(let x=1;x<S-1;x++){const i=y*S+x,a=m[i];if(a<.004)continue;
+   let nx=-(h[i+1]-h[i-1])/2,ny=-(h[i+S]-h[i-S])/2;const l=1/Math.hypot(nx,ny,1);nx*=l;ny*=l;const nz=l;
+   const k=Math.max(0,nx*-.42+ny*-.62+nz*.663),f=Math.max(0,nx*.75+ny*.1+nz*.45),up=.5-ny*.5;
+   let s=.2+.68*k+.16*f+.14*up;s*=.8+.2*Math.min(1,dist[i]/16);s*=1+(hash(x,y,3)-.5)*grain*2;
+   const H=Math.max(0,nx*-.23+ny*-.34+nz*.912);const sp=g*(Math.pow(H,70)*.95+Math.pow(H,12)*.2)+g*.25*Math.pow(1-nz,3);
+   for(let j=0;j<3;j++){let q=C[j];if(art){const t=art[i*4+3]/255;q=q*(1-t)+art[i*4+j]/255*t}
+    const v=Math.pow(q,1)*s*1.15+sp;rgb[i*3+j]=rgb[i*3+j]*(1-a)+Math.min(1,v)*a}
+   al[i]=al[i]+a*(1-al[i])}}
+ const c=cv(),im=c.createImageData(S,S);for(let i=0;i<N;i++){const a=al[i]||1;for(let j=0;j<3;j++)im.data[i*4+j]=Math.min(255,rgb[i*3+j]/(al[i]<1&&al[i]>0?a:1)*255);im.data[i*4+3]=al[i]*255}
+ c.putImageData(im,0,0);return c.canvas}
+const Y='#ffdf00';
+const label=(x,y,w,rot=0,bg=Y,fg='#111')=>c=>{c.save();c.translate(x,y);c.rotate(rot);c.fillStyle=bg;c.fillRect(-w/2,-w*.095,w,w*.19);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';
+ c.font=`900 ${w*.115}px "Helvetica Neue",Arial`;c.fillText('SUPER EXCITED',0,w*.006,w*.9);c.restore()};
+const bang=(x,y,s,fg)=>c=>{c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=fg;c.fill(new Path2D('M-32 -110 L32 -110 L20 40 L-20 40Z'));c.beginPath();c.arc(0,82,25,0,7);c.fill();c.restore()};
+const rot=(cx,cy,w,h,a,r=.45)=>{const p=[];const co=Math.cos(a),si=Math.sin(a),P=(x,y)=>`${cx+x*co-y*si} ${cy+x*si+y*co}`;const q=Math.min(w,h)*r;
+ return `M${P(-w/2+q,-h/2)}L${P(w/2-q,-h/2)}Q${P(w/2,-h/2)} ${P(w/2,-h/2+q)}L${P(w/2,h/2-q)}Q${P(w/2,h/2)} ${P(w/2-q,h/2)}L${P(-w/2+q,h/2)}Q${P(-w/2,h/2)} ${P(-w/2,h/2-q)}L${P(-w/2,-h/2+q)}Q${P(-w/2,-h/2)} ${P(-w/2+q,-h/2)}Z`};
+const items={
+puffer(){const c='#26272a',o=[];const b=(d,x={})=>o.push({c,d,r:44,puff:.95,folds:9,fs:46,gloss:.3,grain:.02,...x});
+ for(let i=6;i>=0;i--){const t=i/6,cx=284-t*106,cy=326+t*399;b(rot(cx,cy,168-t*30,82,.2),{mirror:true})}
+ b(rot(168,775,118,40,.2),{mirror:true,r:20,folds:0,ribs:[.2,9,1.2]});
+ for(let i=6;i>=0;i--){const w=(i==0?350:i==1?410:424),y=292+i*82;b(rot(500,y,w,98,0))}
+ b(rot(500,845,410,40,0),{r:20,folds:0});b(rot(500,222,262,72,0));b(rot(500,170,236,72,0));
+ o.push({c:'#3c3d40',d:'M500 140L500 862',stroke:15,r:8,gloss:.4});o.push({c:Y,d:'M500 236L500 285',stroke:15,r:8,gloss:.3});
+ o.push({c:Y,d:rot(612,372,104,24,0,.12),r:4,puff:.5,art:label(612,372,104)});return o},
+tee(){const c='#f1f0ed';return[{c:'#b9b8b4',d:'M396 186C440 206 560 206 604 186L590 270L410 270Z',r:30},
+ {c,d:'M330 218C252 246 190 300 112 420C140 452 190 482 238 494C262 452 292 424 326 408Z',mirror:true,r:70,folds:12,fs:90,fa:.7,seams:[]},
+ {c,d:'M396 186C364 204 330 214 302 230C312 420 300 640 292 846C420 868 580 868 708 846C700 640 688 420 698 230C670 214 636 204 604 186C590 236 552 266 500 266C448 266 410 236 396 186Z',r:120,puff:.62,folds:17,fs:150,fa:.35,sd:3,seams:['M292 822C420 844 580 844 708 822'],art:label(500,408,210)},
+ {c,d:'M396 188C410 238 448 268 500 268C552 268 590 238 604 188',stroke:22,r:11,ribs:[0,7,.7]}]},
+bang(){return[{c:'#c9b200',d:'M500 846C492 880 512 900 498 960',stroke:4,r:3},{c:Y,d:'M484 850L516 850L526 876L474 876Z',r:9,gloss:.5},
+ {c:Y,d:'M392 128C386 66 614 66 608 128L570 590C564 640 436 640 430 590Z',r:104,puff:1,folds:9,fs:60,fa:1.5,gloss:.85,grain:0,soft:9},
+ {c:Y,d:'M500 676C560 676 590 716 590 764C590 816 552 854 500 854C448 854 410 816 410 764C410 716 440 676 500 676Z',r:88,puff:1,folds:8,fs:50,gloss:.85,grain:0,soft:8}]},
+sweatpant(){const c='#a59c8e';return[{c,d:'M512 176L336 176C308 340 286 560 300 812L446 816C458 660 482 540 512 440Z',mirror:true,r:86,puff:.8,folds:20,fs:110,fa:.25,sd:3,seams:['M352 232C350 290 336 330 316 356']},
+ {c,d:'M298 804L448 808L440 872C400 884 340 882 306 868Z',mirror:true,r:26,ribs:[0,10,1.6]},
+ {c,d:'M334 128C440 140 560 140 666 128L668 188C560 202 440 202 332 188Z',r:28,ribs:[0,10,1.6]},
+ {c:'#efece4',d:['M482 176C474 230 486 270 470 318','M518 176C528 220 512 262 530 300'],stroke:9,r:5},
+ {c:Y,d:rot(610,268,84,20,-.04,.1),r:3,puff:.5,art:label(610,268,84,-.04)}]},
+cap(){const c='#5b604a';return[{c,d:'M262 556C262 366 380 252 530 252C690 252 782 372 786 566C640 612 400 612 262 556Z',r:180,puff:.95,folds:7,fs:110,sd:5,seams:['M530 252C440 330 400 440 404 588','M530 252C620 330 664 450 662 594'],art:bang(530,440,.62,Y)},
+ {c,d:rot(530,250,38,20,0),r:10},{c:'#3b3f30',d:'M262 552C400 606 640 606 786 562L770 600C620 636 420 640 280 596Z',r:20},
+ {c,d:'M256 556C176 588 92 648 96 700C104 728 170 724 250 716C390 704 560 680 640 604C500 620 360 604 256 556Z',r:60,puff:.6,sd:3,seams:['M250 586C190 612 132 660 128 694C240 706 470 686 590 628','M270 604C220 626 180 654 170 676C280 684 440 666 540 630']}]},
+hoodie(){const c='#54565a';return[{c,d:'M318 280C224 312 186 420 160 540C140 632 126 712 122 776L224 798C244 700 268 620 312 548Z',mirror:true,r:62,puff:.95,folds:26,fs:80,fa:.5},
+ {c,d:'M120 768L226 790L214 852C180 860 142 850 114 836Z',mirror:true,r:24,ribs:[.2,9,1.6]},
+ {c,d:'M500 238C424 238 360 254 298 286C306 420 292 620 284 836L716 836C708 620 694 420 702 286C640 254 576 238 500 238Z',r:130,puff:.72,folds:28,fs:140,fa:.3},
+ {c,d:'M282 796C420 812 580 812 718 796L708 868C580 884 420 884 292 868Z',r:30,ribs:[0,10,1.7]},
+ {c,d:'M408 594L592 594L668 712L660 790L340 790L332 712Z',r:36,puff:.5,folds:12,fs:110,sd:3,seams:['M418 606L346 716','M582 606L654 716']},
+ {c,d:'M500 92C402 92 350 168 352 262C384 330 452 366 500 380C548 366 616 330 648 262C650 168 598 92 500 92Z',r:80,puff:.9,folds:16,fs:90},
+ {c:'#1f2022',d:'M500 156C438 156 408 204 412 262C434 310 474 336 500 346C526 336 566 310 588 262C592 204 562 156 500 156Z',r:30,puff:-.7},
+ {c:'#e9e8e4',d:['M462 332C452 390 462 440 452 496','M538 332C552 380 540 430 550 476'],stroke:9,r:5},
+ {c:Y,d:rot(500,556,150,29,0,.08),r:3,puff:.5,art:label(500,556,150)}]},
+socks(){const c='#f1f0ed',s='M0 0L142 0L144 380C146 446 124 482 76 530C16 590 -48 646 -108 636C-172 624 -178 548 -130 506C-66 452 -4 420 -2 350Z';
+ const T=(d,x,y)=>{let i=0;return d.replace(/-?\d+(\.\d+)?/g,n=>+n+(i++%2?y:x))};const one=(x,y)=>[{c,d:T(s,x,y),r:66,puff:.95,folds:14,fs:60,fa:1.2},
+ {c,d:T('M-4 -8L146 -8L147 130L-4 130Z',x,y),r:40,ribs:[0,10,1.8],art:g=>{g.fillStyle='#111';g.fillRect(x-20,y+34,200,12);g.fillStyle=Y;g.fillRect(x-20,y+56,200,22);g.fillStyle='#111';g.fillRect(x-20,y+88,200,12)}},];
+ return[...one(588,160),...one(394,196)]},
+mug(){const c='#26272a';return[{c,d:'M648 412C800 380 820 660 640 640',stroke:46,r:23,gloss:.8,grain:0},
+ {c,d:'M270 300L670 300L660 740C654 800 286 800 280 740Z',r:190,puff:.85,gloss:.7,grain:0,soft:10,art:bang(470,552,1.35,Y)},
+ {c,d:'M270 302C270 244 670 244 670 302C670 360 270 360 270 302Z',r:14,gloss:.7,grain:0},{c:'#0c0c0d',d:'M288 302C288 258 652 258 652 302C652 346 288 346 288 302Z',r:30,puff:-.5,noShadow:true,grain:0}]},
+tote(){const c='#d3ccbc';return[{c:'#b3ac9d',d:'M392 396C400 96 600 96 608 396',stroke:34,r:16,puff:.5},
+ {c,d:'M262 372C420 384 580 384 738 372C742 540 756 720 760 872C600 894 400 894 240 872C244 720 258 540 262 372Z',r:120,puff:.55,folds:17,fs:190,fa:.2,sd:3,seams:['M262 404C420 416 580 416 738 404'],art:label(500,640,390)},
+ {c,d:'M366 470C356 80 644 80 634 470',stroke:36,r:16,puff:.5,sd:3,seams:[]}]},
+hat(){const c='#8a8c8f';return[{c:'#e9e8e4',d:'M318 770C330 960 670 960 682 770',stroke:5,r:3},
+ {c,d:'M500 190C520 190 526 204 532 220L716 762C610 826 390 826 284 762L468 220C474 204 480 190 500 190Z',r:170,puff:.95,folds:8,fs:120,ribs:[0,15,1.7],art:g=>{g.fillStyle=Y;for(const[y,h]of[[430,46],[610,60]]){g.beginPath();g.moveTo(200,y);g.quadraticCurveTo(500,y+44,800,y);g.lineTo(800,y+h);g.quadraticCurveTo(500,y+h+44,200,y+h);g.fill()}}},
+ {c,d:'M282 744C390 808 610 808 718 744L728 796C610 866 390 866 272 796Z',r:28,ribs:[0,13,2]},
+ {c:Y,d:'M500 88C552 88 584 124 584 166C584 212 548 244 500 244C452 244 416 212 416 166C416 124 448 88 500 88Z',r:76,puff:1,fuzz:13,soft:4}]}
+};
+const out={};for(const k in items)out[k]=render(items[k]()).toDataURL('image/webp',.9);
+const pre=document.createElement('pre');pre.id='out';pre.textContent='@@'+JSON.stringify(out)+'@@';document.body.append(pre);
+</script>
