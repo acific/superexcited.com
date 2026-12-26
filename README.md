@@ -34,5 +34,5 @@ npx wrangler deploy
 
 - Registered at GoDaddy. Since December 25, 2026 its DNS is on Cloudflare (braelyn and kip.ns.cloudflare.com), so change DNS there, not at GoDaddy.
 - The five Google MX records run the domain's email. Don't delete them.
-- Records removed in the move: A `@` 23.227.38.32 and CNAME `www` d4a49c-3.myshopify.com (the old Shopify store).
-- A wildcard record (`*` to 23.227.38.65) still points unused subdomains at Shopify.
+- Old Shopify records removed in the move: A `@` 23.227.38.32, A `*` 23.227.38.65 and CNAME `www` d4a49c-3.myshopify.com.
+- Always Use HTTPS is on, so http:// addresses redirect to https://.
