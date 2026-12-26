@@ -6,7 +6,7 @@
     const p = P.find(p => p.id === location.hash.slice(1));
     document.title = p ? `${p.name} · Super Excited` : 'Super Excited';
     if (!p) {
-      main.innerHTML = `<div class="grid">${P.map(p => `<a href="#${p.id}">${img(p)}<span>${p.name}</span><span class="quiet">${p.status}</span></a>`).join('')}</div>`;
+      main.innerHTML = `<div class="grid">${P.map(p => `<a href="#${p.id}">${img(p)}<span>${p.name}, ${p.color.toLowerCase()}</span><span class="quiet">${p.status}</span></a>`).join('')}</div>`;
       return;
     }
     const next = P[(P.indexOf(p) + 1) % P.length];

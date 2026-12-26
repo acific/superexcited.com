@@ -1,6 +1,7 @@
 // The whole collection. Order here is order on the page. Image: img/<photo>.webp
 window.PRODUCTS = [
-  { id: 'shirt', photo: 'shirt',   name: 'Shirt',   color: 'Faded black', status: 'Sold out' },
-  { id: 'sweater', photo: 'sweater-side', name: 'Sweater', color: 'Ivory',       status: 'Sold out' },
-  { id: 'sock', photo: 'sock',    name: 'Socks',   color: 'Ivory',       status: 'Sold out' },
+  { id: 'tee-black', photo: 'tee-black',    name: 'T-Shirt', color: 'Black', status: 'Sold out' },
+  { id: 'tee-chalk', photo: 'tee-chalk',    name: 'T-Shirt', color: 'Chalk', status: 'Sold out' },
+  { id: 'sweater',   photo: 'sweater-side', name: 'Sweater', color: 'Ivory', status: 'Sold out' },
+  { id: 'sock',      photo: 'sock',         name: 'Socks',   color: 'Ivory', status: 'Sold out' },
 ];
