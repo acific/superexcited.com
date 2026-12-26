@@ -11,7 +11,7 @@ python3 -m http.server 4173 --directory public
 | File | What it is |
 |---|---|
 | `public/products.js` | The collection: name, color and status |
-| `public/img/` | One 1024×1536 image per piece on white, named after its `id`. AI-generated concepts. Files not named in `products.js` are left over from the first version and unused. |
+| `public/img/` | One 1024×1536 image per piece on white, named by `photo` in `products.js`. AI-generated concepts. Files not named in `products.js` are left over from the first version and unused. |
 | `public/` | The site. Only this folder is published. |
 | `wrangler.jsonc` | Cloudflare settings |
 | `tools/` | The first, illustrated product images. No longer used. |

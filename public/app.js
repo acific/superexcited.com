@@ -1,6 +1,6 @@
 (() => {
   const P = window.PRODUCTS, main = document.querySelector('#main');
-  const img = p => `<img src="img/${p.id}.webp" width="1024" height="1536" alt="${p.name}, ${p.color.toLowerCase()}">`;
+  const img = p => `<img src="img/${p.photo}.webp" width="1024" height="1536" alt="${p.name}, ${p.color.toLowerCase()}">`;
 
   function render() {
     const p = P.find(p => p.id === location.hash.slice(1));
