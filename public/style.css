@@ -13,6 +13,11 @@ header { display:flex; align-items:center; justify-content:center; height:72px; 
 main { flex:1; display:grid; align-items:center; }
 footer { display:flex; justify-content:space-between; gap:24px; padding:24px var(--pad) calc(24px + env(safe-area-inset-bottom)); color:var(--quiet); }
 
+/* One big photo first. The tall version loads on phones and upright tablets */
+.hero { display:block; height:calc(100svh - 72px); }
+.hero img { height:100%; object-fit:cover; object-position:76% 45%; }
+.hero + .grid { padding-top:72px; padding-bottom:48px; }
+
 /* Five across, sized so all fit one screen */
 .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; width:100%; max-width:calc((100svh - 230px) * 10 / 3 + 112px); min-width:min(760px,100%); margin:auto; padding:0 var(--pad); }
 .grid a { display:block; text-align:center; }
@@ -22,12 +27,16 @@ footer { display:flex; justify-content:space-between; gap:24px; padding:24px var
 
 .item { display:grid; grid-template-columns:auto 200px; gap:48px; align-items:center; justify-content:center; padding:0 var(--pad); }
 .item > img { width:auto; height:calc(100svh - 160px); min-height:420px; }
+/* Full photo and close-up side by side, always fitting the width */
+.item.two { grid-template-columns:auto auto 200px; }
+.item.two > img { height:min(calc(100svh - 160px), calc((100vw - 344px) * .75)); min-height:0; }
 .next { display:inline-flex; align-items:center; min-height:44px; margin-top:12px; }
 
 @media (max-width:760px) {
   :root { --pad:16px; }
   .grid { grid-template-columns:1fr 1fr; gap:32px 8px; max-width:none; min-width:0; }
   .grid a:last-child:nth-child(odd) { grid-column:1 / -1; justify-self:center; width:calc(50% - 4px); }
-  .item { grid-template-columns:1fr; gap:16px; text-align:center; }
-  .item > img { height:auto; width:100%; max-height:70svh; min-height:0; object-fit:contain; }
+  .hero + .grid { padding-top:40px; padding-bottom:24px; }
+  .item, .item.two { grid-template-columns:1fr; gap:16px; text-align:center; }
+  .item > img, .item.two > img { height:auto; width:100%; max-height:70svh; min-height:0; object-fit:contain; }
 }
