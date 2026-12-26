@@ -13,8 +13,8 @@ header { display:flex; align-items:center; justify-content:center; height:72px; 
 main { flex:1; display:grid; align-items:center; }
 footer { display:flex; justify-content:space-between; gap:24px; padding:24px var(--pad) calc(24px + env(safe-area-inset-bottom)); color:var(--quiet); }
 
-/* Four across, sized so the whole collection fits one screen */
-.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; width:100%; max-width:calc((100svh - 230px) * 8 / 3 + 120px); min-width:min(720px,100%); margin:auto; padding:0 var(--pad); }
+/* Two across, sized so both fit one screen */
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; width:100%; max-width:calc((100svh - 230px) * 4 / 3 + 72px); min-width:min(480px,100%); margin:auto; padding:0 var(--pad); }
 .grid a { display:block; text-align:center; }
 .grid img { margin-bottom:12px; }
 .grid span { display:block; }
