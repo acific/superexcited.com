@@ -5,6 +5,7 @@ window.PRODUCTS = [
   { id: 'hoodie',    photo: 'hoodie-black', name: 'Hoodie',  color: 'Washed black', status: 'Sold out' },
   { id: 'tee-chalk', photo: 'tee-chalk-skinny', name: 'T-Shirt', color: 'Chalk', status: 'Sold out' },
   { id: 'hoodie-chalk', photo: 'hoodie-chalk', name: 'Hoodie',  color: 'Chalk', status: 'Sold out' },
+  { id: 'jeans',     photo: 'jeans-black', name: 'Jeans',   color: 'Washed black', status: 'Sold out' },
   // { id: 'sweater',   photo: 'sweater-side', name: 'Sweater', color: 'Ivory', status: 'Sold out' },
   // { id: 'sock',      photo: 'sock',         name: 'Socks',   color: 'Ivory', status: 'Sold out' },
 ];
