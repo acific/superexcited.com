@@ -2,5 +2,9 @@
   "name": "superexcited",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "superexcited.com", "custom_domain": true },
+    { "pattern": "www.superexcited.com", "custom_domain": true }
+  ],
   "assets": { "directory": "public" }
 }

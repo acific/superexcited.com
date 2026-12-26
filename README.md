@@ -21,26 +21,18 @@ To use a real product photo, cut out the background and save it over the matchin
 ## Not done yet
 
 - Checkout. The bag works, but the checkout button is off.
-- Domain. superexcited.com still points to a switched-off Shopify store (checked December 25, 2026).
 
 ## Publish a change
 
-Live at https://superexcited.acificlabs.workers.dev (Cloudflare Workers, Acific Labs account).
+Live at https://superexcited.com, and https://superexcited.acificlabs.workers.dev (Cloudflare Workers, Acific Labs account).
 
 ```bash
 npx wrangler deploy
 ```
 
-## Pointing superexcited.com here
+## Domain
 
-1. Cloudflare dashboard: add the site superexcited.com on the free plan and let it import the DNS records.
-2. Check the five Google MX records and the TXT record came across, or email stops.
-3. GoDaddy: replace ns1/ns2.mediatemple.net with the two nameservers Cloudflare gives you.
-4. Once Cloudflare says the domain is active, delete its imported Shopify A and www records, add these routes to `wrangler.jsonc` and deploy:
-
-```jsonc
-"routes": [
-  { "pattern": "superexcited.com", "custom_domain": true },
-  { "pattern": "www.superexcited.com", "custom_domain": true }
-]
-```
+- Registered at GoDaddy. Since December 25, 2026 its DNS is on Cloudflare (braelyn and kip.ns.cloudflare.com), so change DNS there, not at GoDaddy.
+- The five Google MX records run the domain's email. Don't delete them.
+- Records removed in the move: A `@` 23.227.38.32 and CNAME `www` d4a49c-3.myshopify.com (the old Shopify store).
+- A wildcard record (`*` to 23.227.38.65) still points unused subdomains at Shopify.
