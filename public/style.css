@@ -20,7 +20,7 @@ header { display:flex; align-items:center; justify-content:center; height:80px; 
 main { flex:1; display:grid; align-items:center; }
 footer { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px 24px; padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom)); color:var(--quiet); }
 /* The name, edge to edge */
-.big { flex:0 0 100%; color:var(--hot); font-size:calc((100vw - 2 * var(--pad)) * .1895); white-space:nowrap; }
+.big { flex:0 0 100%; color:var(--hot); font-size:calc((100vw - 2 * var(--pad)) * .1914); white-space:nowrap; }
 body:not(.home) .big { display:none; }
 
 /* Home: one wide action photo at a time, edge to edge */
