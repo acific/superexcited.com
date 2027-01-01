@@ -1,6 +1,8 @@
 # superexcited.com
 
-Super Excited. A clothing house. The logo is the name in words, with no symbol. Plain HTML, CSS and JavaScript; no build step.
+Super Excited. A clothing house. The logo is the name in words, with no symbol.
+
+**Brand font:** [Anton](https://fonts.google.com/specimen/Anton), always in capitals, for the name, headlines and products (free under the SIL Open Font License, for logos and clothing too). It is the closest real font to the lettering in the photos, which was drawn by the image generator. Small text is Archivo. Both load from Google Fonts. Plain HTML, CSS and JavaScript; no build step.
 
 Run it locally, then open http://localhost:4173:
 
