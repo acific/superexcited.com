@@ -1,3 +1,4 @@
+@font-face { font-family:"Super Excited"; src:url(fonts/super-excited.woff2) format("woff2"); font-display:swap; }
 :root { --ink:#000; --chalk:#f2efe6; --quiet:#96938b; --hot:#ffdf00; --pad:24px; }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { background:var(--ink); color:var(--chalk); color-scheme:dark; -webkit-text-size-adjust:100%; }
@@ -9,13 +10,15 @@ h1, h2 { font-size:inherit; font-weight:inherit; }
 ::selection { background:var(--hot); color:var(--ink); }
 .quiet { color:var(--quiet); }
 #label, .name, .item h2, .next, .big { font-family:Anton,Impact,"Arial Narrow",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:0; line-height:1; }
+/* The name has its own font, drawn from the snowboard photo. Everything else loud is Anton. */
+#label, .big { font-family:"Super Excited",Anton,Impact,sans-serif; }
 
 header { display:flex; align-items:center; justify-content:center; height:80px; }
 #label { display:block; padding:7px 12px 8px; background:var(--hot); color:var(--ink); font-size:28px; }
 main { flex:1; display:grid; align-items:center; }
 footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px 24px; padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom)); color:var(--quiet); }
 /* The name, edge to edge */
-.big { flex:0 0 100%; color:var(--hot); font-size:calc((100vw - 2 * var(--pad)) * .184); white-space:nowrap; }
+.big { flex:0 0 100%; color:var(--hot); font-size:calc((100vw - 2 * var(--pad)) * .2); white-space:nowrap; }
 body:not(.home) .big { display:none; }
 
 /* Home: one wide action photo at a time, edge to edge */
