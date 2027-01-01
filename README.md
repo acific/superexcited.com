@@ -22,6 +22,7 @@ python3 -m http.server 4173 --directory public
 | File | What it is |
 |---|---|
 | `public/products.js` | The slider photos (`SHOTS`) and the collection: name, color and status |
+| `public/film.js` | The film look on the slider (WebGL): soft lens, color fringes, dust, and the burn from one photo to the next. The grain, edge blurs and page transitions are in `style.css` and `app.js`. People who ask for reduced motion, or whose browser has no WebGL2, get the plain slider. |
 | `public/img/x-*.webp` | The slider at the top of the home page, one 16:9 photo per slide. AI-generated concepts with fictional athletes. PNGs are in `../super-excited-product/campaign/wide/`. |
 | `public/img/s-*.webp` | The line, one 1024×1536 photo per piece on black. AI-generated concepts with fictional models. PNGs are in `../super-excited-product/extreme-line/`. Other files in `public/img/` are from earlier versions and unused. |
 | `public/` | The site. Only this folder is published. |
