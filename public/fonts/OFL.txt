@@ -1,4 +1,4 @@
-Super Excited font. Capitals drawn for Super Excited. Numbers and punctuation are changed from League Spartan:
+Super Excited Hand font (super-excited-hand.woff2 only). Capitals drawn for Super Excited. Numbers and punctuation are changed from League Spartan:
 Copyright 2020 The League Spartan Project Authors (https://github.com/theleagueof/league-spartan)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

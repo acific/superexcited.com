@@ -2,10 +2,14 @@
 
 Super Excited. A clothing house. The logo is the name in words, with no symbol.
 
-**Brand fonts:** two, always in capitals.
+**Brand fonts:** two of our own, always in capitals.
 
-- **Super Excited**, for the name and the biggest moments. Our own font, drawn from the lettering on the snowboard photo. Web file: `public/fonts/super-excited.woff2`; to install or send to a printer: `../super-excited-product/font/SuperExcited.ttf`. Made by `tools/font/build.py`. Numbers and punctuation come from League Spartan, so the font is under the SIL Open Font License (`public/fonts/OFL.txt`).
-- **[Anton](https://fonts.google.com/specimen/Anton)**, for product names and headlines. Free under the same license, and loads from Google Fonts.
+| Font | Use it for | To install or send to a printer |
+|---|---|---|
+| **Super Excited**, the main font | The name, product names, headlines | `../super-excited-product/font/SuperExcited.ttf` |
+| **Super Excited Hand**, the fun hand-drawn one | Small touches: the "Made by hand" line, "Next" | `../super-excited-product/font/SuperExcitedHand.ttf` |
+
+The main font is drawn from the lettering on the hoodie photo, and every character is ours. The hand-drawn font is drawn from the snowboard photo; its numbers and punctuation come from League Spartan, so that one is under the SIL Open Font License (`public/fonts/OFL.txt`). Web files are in `public/fonts/`.
 
 Small text is Archivo.
 
@@ -22,7 +26,7 @@ python3 -m http.server 4173 --directory public
 | `public/img/s-*.webp` | The line, one 1024×1536 photo per piece on black. AI-generated concepts with fictional models. PNGs are in `../super-excited-product/extreme-line/`. Other files in `public/img/` are from earlier versions and unused. |
 | `public/` | The site. Only this folder is published. |
 | `wrangler.jsonc` | Cloudflare settings |
-| `tools/font/` | The source of the Super Excited font |
+| `tools/font/` | The source of both fonts: `build_main.py` and `build_hand.py` |
 | `tools/` (the rest) | The first, illustrated product images. No longer used. |
 
 To use a real product photo, put it on a black background and save it over the matching file in `public/img/`.

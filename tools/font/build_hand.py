@@ -1,6 +1,6 @@
-# Builds SuperExcited.ttf and super-excited.woff2. Usage: build.py <LeagueSpartan.ttf> <out dir>
+# Builds the hand-drawn font, SuperExcitedHand.ttf and super-excited-hand.woff2. Usage: build_hand.py <LeagueSpartan.ttf> <out dir>
 # Needs: pip install fonttools brotli skia-pathops
-# Capitals are drawn in glyphs.py from the snowboard photo; numbers and punctuation are League Spartan Black (OFL), narrowed and thickened.
+# Capitals are drawn in hand_glyphs.py from the snowboard photo; numbers and punctuation are League Spartan Black (OFL), narrowed and thickened.
 import sys,pathops
 from fontTools.ttLib import TTFont
 from fontTools.fontBuilder import FontBuilder
@@ -10,7 +10,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.svgLib.path import parse_path
 from fontTools.varLib.instancer import instantiateVariableFont
-from glyphs import G
+from hand_glyphs import G
 src,out=sys.argv[1:3]
 CAP=700; K=CAP/600; LEAN=.075
 def path(d,t):
@@ -47,11 +47,11 @@ for n in order:
 fb=FontBuilder(1000,isTTF=True); fb.setupGlyphOrder(order); fb.setupCharacterMap(cmap); fb.setupGlyf(gl)
 g=fb.font['glyf']; fb.setupHorizontalMetrics({n:(adv[n],getattr(g[n],'xMin',0) or 0) for n in order})
 fb.setupHorizontalHeader(ascent=900,descent=-200)
-fb.setupNameTable(dict(familyName='Super Excited',styleName='Regular',uniqueFontIdentifier='SuperExcited-1.0',fullName='Super Excited',psName='SuperExcited-Regular',version='Version 1.000',
+fb.setupNameTable(dict(familyName='Super Excited Hand',styleName='Regular',uniqueFontIdentifier='SuperExcitedHand-1.0',fullName='Super Excited Hand',psName='SuperExcitedHand-Regular',version='Version 1.000',
  copyright='Capitals: Super Excited. Numbers and punctuation: Copyright 2020 The League Spartan Project Authors (https://github.com/theleagueof/league-spartan)',
  licenseDescription='This Font Software is licensed under the SIL Open Font License, Version 1.1.',licenseInfoURL='https://scripts.sil.org/OFL'))
 fb.setupOS2(version=4,sTypoAscender=900,sTypoDescender=-200,sTypoLineGap=0,usWinAscent=950,usWinDescent=250,sCapHeight=CAP,sxHeight=CAP,usWeightClass=400,fsSelection=0x40|0x80,fsType=0)
 fb.setupPost(italicAngle=-4.3)
 kern="feature kern { pos [A] [T V W Y] -55; pos [T V W Y] [A] -55; pos [T V Y] [O C G Q S] -8; pos [T V Y P F] [J] -40; pos [P F] [A] -45; pos [L] [T V W Y] -60; pos [R K] [T V W Y] -12; pos [K X A R] [O C G Q] -18; pos [O D Q] [A] -14; pos [A] [O C G Q U] -14; pos [O D] [T V W Y] -8; } kern;"
 addOpenTypeFeaturesFromString(fb.font,kern)
-fb.save(out+'/SuperExcited.ttf'); f=TTFont(out+'/SuperExcited.ttf'); f.flavor='woff2'; f.save(out+'/super-excited.woff2'); print(len(order),'glyphs')
+fb.save(out+'/SuperExcitedHand.ttf'); f=TTFont(out+'/SuperExcitedHand.ttf'); f.flavor='woff2'; f.save(out+'/super-excited-hand.woff2'); print(len(order),'glyphs')
