@@ -1,6 +1,6 @@
 # superexcited.com
 
-Super Excited. A clothing house. Plain HTML, CSS and JavaScript; no build step.
+Super Excited. A clothing house. The logo is the name in words, with no symbol. Plain HTML, CSS and JavaScript; no build step.
 
 Run it locally, then open http://localhost:4173:
 
@@ -10,17 +10,18 @@ python3 -m http.server 4173 --directory public
 
 | File | What it is |
 |---|---|
-| `public/products.js` | The collection: name, color and status |
-| `public/img/` | One 1024×1536 image per piece on white, named by `photo` in `products.js`. AI-generated concepts. Files not named in `products.js` are left over from the first version and unused. |
+| `public/products.js` | The slider photos (`SHOTS`) and the collection: name, color and status |
+| `public/img/x-*.webp` | The slider at the top of the home page, one 16:9 photo per slide. AI-generated concepts with fictional athletes. PNGs are in `../super-excited-product/campaign/wide/`. |
+| `public/img/s-*.webp` | The line, one 1024×1536 photo per piece on black. AI-generated concepts with fictional models. PNGs are in `../super-excited-product/extreme-line/`. Other files in `public/img/` are from earlier versions and unused. |
 | `public/` | The site. Only this folder is published. |
 | `wrangler.jsonc` | Cloudflare settings |
 | `tools/` | The first, illustrated product images. No longer used. |
 
-To use a real product photo, put it on a white background and save it over the matching file in `public/img/`.
+To use a real product photo, put it on a black background and save it over the matching file in `public/img/`.
 
 ## Not done yet
 
-- Selling. Every piece shows as sold out, and there is no bag or checkout.
+- Selling. Every piece shows as coming soon, and there is no bag or checkout.
 
 ## Publish a change
 
