@@ -10,22 +10,25 @@ h1, h2 { font-size:inherit; font-weight:inherit; }
 :focus-visible { outline:2px solid var(--hot); outline-offset:3px; }
 ::selection { background:var(--hot); color:var(--ink); }
 .quiet { color:var(--quiet); }
-#label, .name, .item h2, .next, .big { font-family:"Super Excited",Impact,"Arial Narrow",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:0; line-height:1; }
+#label, .nav, .name, .head, .title h2, .game h2, .item h2, .next, .big { font-family:"Super Excited",Impact,"Arial Narrow",sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:0; line-height:1; }
 /* The fun, hand-drawn font: small touches only */
 .next, .hand { font-family:"Super Excited Hand",Impact,sans-serif; text-transform:uppercase; }
 .hand { color:var(--hot); font-size:20px; line-height:1.1; }
 
 header { position:fixed; inset:0 0 auto; z-index:3; display:flex; align-items:center; justify-content:center; height:80px; pointer-events:none; view-transition-name:tag; }
 #label { display:block; padding:7px 12px 8px; background:var(--hot); color:var(--ink); font-size:28px; pointer-events:auto; }
+.nav { flex:1; display:flex; align-items:center; height:44px; padding:0 var(--pad); font-size:22px; text-shadow:0 0 14px rgb(0 0 0 / .7); pointer-events:auto; }
+.nav:last-child { justify-content:flex-end; }
+.nav:hover { color:var(--hot); }
 body:not(.home) main { padding-top:80px; }
-main { flex:1; display:grid; align-items:center; }
+main { flex:1; display:grid; grid-template-columns:minmax(0,1fr); align-items:center; }
 footer { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px 24px; padding:0 var(--pad) calc(24px + env(safe-area-inset-bottom)); color:var(--quiet); }
 /* The name, edge to edge */
 .big { flex:0 0 100%; color:var(--hot); font-size:calc((100vw - 2 * var(--pad)) * .1914); white-space:nowrap; }
 body:not(.home) .big { display:none; }
 
 /* Home: one wide action photo at a time, edge to edge */
-.slider { position:relative; min-width:0; }
+.slider { position:relative; min-width:0; overflow-x:clip; }
 .track { display:flex; height:100svh; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scrollbar-width:none; }
 .track::-webkit-scrollbar { display:none; }
 .track:focus-visible { outline:3px solid var(--hot); outline-offset:-3px; }
@@ -39,13 +42,34 @@ body:not(.home) .big { display:none; }
 .bars button::before { content:''; display:block; height:3px; background:currentColor; opacity:.35; }
 .bars button[aria-current]::before { opacity:1; }
 
+/* The game on screen: its name, large, over the photo */
+.titles { position:absolute; left:0; right:0; bottom:92px; z-index:1; display:grid; align-items:end; pointer-events:none; }
+.title { grid-area:1/1; justify-self:start; padding:0 var(--pad); opacity:0; text-shadow:0 1px 18px rgb(0 0 0 / .75); }
+.title.on { opacity:1; pointer-events:auto; }
+.title h2 { max-width:8em; margin-bottom:12px; color:var(--hot); font-size:clamp(56px,8.4vw,150px); line-height:.94; text-shadow:0 4px 50px rgb(0 0 0 / .45); }
+.title p { font-size:18px; } .title .hand { margin-top:6px; font-size:22px; }
+
+@media (min-width:761px) { .title.right { justify-self:end; } .cover.right h2 { text-align:right; } }
+
 /* film.js draws the photos here; the real ones stay underneath for swiping */
 .slider canvas { position:absolute; inset:0 0 auto; width:100%; pointer-events:none; opacity:0; }
 .film canvas { opacity:1; }
 .film .track img { opacity:0; }
 
-/* The line: black photos on black, edge to edge */
-.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:56px 4px; padding:4px 0 120px; }
+/* A game's own page */
+.head { padding:96px var(--pad) 36px; color:var(--hot); font-size:clamp(64px,11vw,184px); }
+body:not(.home) main:has(.game) { padding-top:0; align-items:start; }
+.cover { position:relative; }
+.cover img { height:86svh; object-fit:cover; -webkit-mask:linear-gradient(#000 60%,#0000); mask:linear-gradient(#000 60%,#0000); }
+.cover h2 { position:absolute; left:var(--pad); right:var(--pad); bottom:0; color:var(--hot); font-size:clamp(64px,13vw,230px); line-height:.9; }
+.game .info { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:24px clamp(32px,6vw,96px); align-items:start; padding:36px var(--pad) 96px; }
+.game .say { max-width:22em; font-size:clamp(22px,2.2vw,34px); line-height:1.25; }
+.game .next { margin:0; }
+
+.game > img { margin-bottom:72px; }
+
+/* The swag: black photos on black, edge to edge */
+.grid { display:grid; grid-template-columns:repeat(4,1fr); gap:56px 4px; padding:0 0 120px; }
 .grid a { display:block; min-width:0; }
 .grid span { display:block; padding:0 var(--pad); }
 .grid .name { padding-top:18px; padding-bottom:6px; font-size:clamp(21px,2.3vw,36px); }
@@ -78,7 +102,10 @@ body:not(.home) .big { display:none; }
   .grid a .pic img { opacity:0; filter:blur(28px) brightness(1.8); transform:scale(1.14); transition:opacity .7s, filter 1.3s cubic-bezier(.2,.7,.1,1), transform 1.6s cubic-bezier(.2,.7,.1,1); }
   .grid a.in .pic img { opacity:1; filter:none; transform:none; }
   .grid a:nth-child(4n+2) img { transition-delay:.09s; } .grid a:nth-child(4n+3) img { transition-delay:.18s; } .grid a:nth-child(4n) img { transition-delay:.27s; }
-  .item h2, .item p, .item .next { animation:rack 1s .15s cubic-bezier(.2,.7,.1,1) backwards; }
+  .title h2, .title p { transition:opacity .5s, filter .8s, transform .9s cubic-bezier(.2,.7,.1,1); }
+  .title:not(.on) :is(h2,p) { filter:blur(18px); transform:translateX(40px); }
+  .title { transition:opacity .35s; } .title.on { transition:opacity .6s .45s; } .title.on h2 { transition-delay:.45s; } .title.on p { transition-delay:.6s; }
+  .cover h2, .game .info > *, .item h2, .item p, .item .next { animation:rack 1s .15s cubic-bezier(.2,.7,.1,1) backwards; }
   .item p { animation-delay:.3s; } .item .next { animation-delay:.4s; }
   @keyframes rack { from { opacity:0; filter:blur(18px); transform:translateX(40px); } }
 
@@ -111,7 +138,13 @@ body:not(.home) .big { display:none; }
   header { height:64px; }
   main, body:not(.home) main { padding-top:64px; }
   .edge { height:80px; } .edge.low { height:90px; }
+  .nav { font-size:17px; } #label { font-size:24px; padding-inline:9px; }
   .track { height:auto; aspect-ratio:1; }
+  .titles { position:relative; margin-top:-34px; bottom:auto; }
+  .title h2 { font-size:16vw; max-width:none; } .title p { font-size:16px; } .title .hand { font-size:19px; }
+  .head { padding:64px var(--pad) 24px; font-size:21vw; }
+  .cover img { height:62svh; } .cover h2 { font-size:19vw; }
+  .game .info { grid-template-columns:1fr; padding:24px var(--pad) 56px; }
   .controls { position:static; transform:none; justify-content:space-between; }
   .bars button { min-width:28px; }
   .grid { grid-template-columns:1fr 1fr; gap:36px 2px; padding-bottom:72px; }
