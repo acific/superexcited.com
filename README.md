@@ -1,5 +1,9 @@
 # superexcited.com
 
+**Since January 2, 2027 the live site is the Super Excited! Games site** (Kingdom Crash and Pied Viper): one page, `public/index.html`, with its pictures and videos in `public/art/`. The art was made in Muse. `art/loader.mp4` is the opening logo animation.
+
+The black and yellow extreme-sports games and swag site it replaced is commit `ff4db1a`. To bring it back: `git checkout ff4db1a -- public`, delete `public/art`, then publish. Everything below about fonts, products, film and swag describes that earlier site; "Publish a change" and "Domain" still apply.
+
 Super Excited. A game company, with its own swag. The logo is the name in words, with no symbol.
 
 **Brand fonts:** two of our own, always in capitals.
